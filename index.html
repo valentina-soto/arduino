@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proyectos con Arduino</title>
+<style>
+:root{--tinta:#17303a;--suave:#4c626b;--placa:#00646f;--papel:#fbfbf7;--caja:#fff;--linea:#d9ddd3;--rojo:#d8342c;--azul:#1f66c1;--verde:#2a9348;--amarillo:#eeb211;--titulo:"Trebuchet MS",ui-rounded,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background-color:#ecefe6;background-image:radial-gradient(#b9c0b1 2.5px,transparent 3px);background-size:22px 22px;padding:36px 20px 40px}
+.dentro,main{max-width:820px;margin:0 auto}
+.portada{background:var(--papel);border-top:4px solid var(--rojo);border-bottom:4px solid var(--azul);padding:26px 28px}
+h1,h2,h3{font-family:var(--titulo);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3rem);margin:0 0 6px}
+h2{font-size:1.75rem;margin:0 0 14px}
+h3{font-size:1.25rem;margin:30px 0 8px}
+.portada p{margin:0 0 16px}
+.boton{display:inline-block;background:var(--placa);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:8px}
+.boton:hover{background:#004b54}
+main{padding:28px 20px 60px}
+.seguridad{background:#fff1ef;border-left:7px solid var(--rojo);padding:16px 20px;margin:0 0 30px}
+.seguridad h2{font-size:1.25rem;margin:0 0 6px}
+.seguridad ul{margin:0;padding-left:22px}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;scroll-margin-top:16px}
+nav a{display:flex;align-items:center;gap:14px;background:var(--caja);border:2px solid var(--linea);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
+nav a:hover{border-color:var(--placa)}
+nav b,nav small{display:block;line-height:1.3}
+nav small{color:var(--suave);font-size:.86rem}
+.led{flex:none;width:20px;height:27px;border-radius:10px 10px 3px 3px;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.rojo{--c:var(--rojo)}.azul{--c:var(--azul)}.verde{--c:var(--verde)}.amarillo{--c:var(--amarillo)}
+section{scroll-margin-top:16px}
+.parte{border-top:4px solid var(--rojo);box-shadow:inset 0 5px 0 var(--papel),inset 0 9px 0 var(--azul);padding-top:36px;margin-top:52px}
+.sensor{background:var(--caja);border:2px solid var(--linea);border-radius:12px;padding:22px 24px 10px;margin-top:26px}
+.sensor h3{font-size:1.45rem;margin-top:0}
+.adulto{border-color:var(--rojo);background:#fff8f7}
+li{margin:5px 0}
+a{color:#00606a}
+code{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.92em;background:#e8ece2;padding:1px 5px;border-radius:4px}
+.codigo{background:#10272f;border-radius:10px;margin:16px 0;overflow:hidden}
+.copiar{display:block;width:100%;border:0;background:var(--amarillo);color:#241b00;font:700 1rem var(--titulo);padding:12px;cursor:pointer}
+.copiar:hover{background:#ffc62b}
+.copiar.listo{background:#8fdca4}
+pre{margin:0;padding:16px 18px;overflow-x:auto;color:#eef5f1;line-height:1.5;font-size:.94rem}
+pre code{background:none;padding:0;font-size:1em}
+pre i{color:#93c7b4;font-style:normal}
+.tabla{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--caja)}
+th,td{border:1px solid var(--linea);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:#ecefe6}
+td:first-child{font-weight:600}
+figure{margin:16px 0}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--linea);border-radius:8px}
+.prueba{background:#e9f5ea;border-left:6px solid var(--verde);padding:12px 16px}
+.volver{font-size:.92rem;margin:20px 0 8px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+@media(max-width:480px){.sensor{padding:18px 16px 8px}.portada{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="dentro portada">
+<h1>Proyectos con Arduino</h1>
+<p>Aquí están los proyectos y los códigos de tu kit.</p>
+<a class="boton" id="pdf" href="manual.pdf" download>Descargar el manual (PDF)</a>
+</div></header>
+<main>
+<div class="seguridad"><h2>Antes de empezar, recuerda</h2>
+<ul>
+<li><strong>Desconecta el USB</strong> antes de mover piezas o cables.</li>
+<li><strong>Nunca</strong> conectes nada del kit a un enchufe de la pared.</li>
+<li><strong>Nunca</strong> unas directamente 5V o 3.3V con GND.</li>
+<li>Si algo se calienta o huele raro, desconecta el USB, no lo toques y llama a un adulto.</li>
+</ul>
+</div>
+<nav id="menu" aria-label="Proyectos"><a href="#instalar"><span class="led azul"></span><span><b>Instalar Arduino IDE</b><small>Empieza aquí, con un adulto</small></span></a><a href="#led"><span class="led rojo"></span><span><b>Encender un LED</b><small>Primer proyecto</small></span></a><a href="#luz"><span class="led amarillo"></span><span><b>Luz de noche</b><small>Se enciende sola</small></span></a><a href="#obstaculos"><span class="led verde"></span><span><b>Detecta tu mano</b><small>Detector de obstáculos</small></span></a><a href="#sonido"><span class="led rojo"></span><span><b>Luz con aplausos</b><small>Sensor de sonido</small></span></a><a href="#agua"><span class="led azul"></span><span><b>Detector de gotas</b><small>Sensor de nivel de agua</small></span></a><a href="#dht11"><span class="led verde"></span><span><b>Estación del clima</b><small>DHT11</small></span></a><a href="#lm35dz"><span class="led amarillo"></span><span><b>Termómetro</b><small>Solo con un adulto</small></span></a><a href="#ayuda"><span class="led azul"></span><span><b>Si algo no funciona</b><small>Ayuda</small></span></a></nav>
+<section id="instalar" class="parte">
+<h2>Instalar Arduino IDE</h2>
+<p><strong>Arduino IDE</strong> es el programa gratuito donde escribes el código. <strong>Haz esta parte con un adulto.</strong> Necesitas Windows 10 o más nuevo, de 64 bits.</p>
+<h3>Paso 1: instalar el programa</h3>
+<ol>
+<li>Entra a la página oficial: <a target="_blank" rel="noopener" href="https://www.arduino.cc/en/software">arduino.cc/en/software</a></li>
+<li>Busca <strong>Arduino IDE</strong> y elige la opción para <strong>Windows</strong>.</li>
+<li>Si la página te invita a donar o a dejar un correo, no es obligatorio. Busca la opción para solo descargar (<em>Just Download</em>).</li>
+<li>Abre el archivo descargado y sigue las instrucciones.</li>
+<li>Abre Arduino IDE.</li>
+</ol>
+<p>Si aparece en inglés, ve a <strong>File &gt; Preferences &gt; Language</strong> y elige <strong>español</strong>.</p>
+<figure><img src="img/arduino-ide.png" alt="Arduino IDE abierto" loading="lazy" onerror="this.parentNode.remove()"></figure>
+<h3>Paso 2: conectar la placa</h3>
+<ol>
+<li>Conecta la placa al computador con el cable USB. Debería encenderse una luz en ella.</li>
+<li>Espera un minuto. Muchas veces Windows instala solo lo que falta.</li>
+<li>En Arduino IDE, abre la lista de placas de arriba y elige <strong>Seleccionar otra placa y puerto</strong>.</li>
+<li>En placas, escribe <code>uno</code> y elige <strong>Arduino Uno</strong>.</li>
+<li>En puertos, elige el que dice <strong>COM</strong> y un número, por ejemplo <code>COM3</code>.</li>
+<li>Presiona <strong>Aceptar</strong>.</li>
+</ol>
+<p>¿Hay varios puertos COM? Desconecta la placa y mira cuál desaparece. Ese es el tuyo.</p>
+<figure><img src="img/placa-y-puerto.png" alt="Ventana para elegir placa y puerto" loading="lazy" onerror="this.parentNode.remove()"></figure>
+<p><a id="puerto"></a></p>
+<h3>Paso 3: solo si no aparece el puerto</h3>
+<p>Prueba con otra entrada USB. Si sigue sin aparecer, quizás falta el <strong>controlador CH340</strong>, que ayuda a Windows a entender la placa. Pide a un adulto que haga esto:</p>
+<ol>
+<li>Descargar <code>CH341SER.EXE</code> desde la página del fabricante, WCH: <a target="_blank" rel="noopener" href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">wch-ic.com</a>. El nombre dice 341, pero también sirve para el CH340.</li>
+<li>Abrir el archivo y presionar <strong>Install</strong>.</li>
+<li>Desconectar la placa, volver a conectarla y reiniciar Arduino IDE.</li>
+</ol>
+<h3>Paso 4: probar que todo funciona</h3>
+<p>Todavía no necesitas ninguna otra pieza.</p>
+<ol>
+<li>Ve a <strong>Archivo &gt; Ejemplos &gt; 01.Basics &gt; Blink</strong>.</li>
+<li>Presiona <strong>Subir</strong>, el botón con la flecha (→).</li>
+<li>Espera el mensaje que dice que terminó de subir.</li>
+</ol>
+<p>Una lucecita de la placa marcada con la letra <strong>L</strong> debería parpadear. <strong>¡Tu placa ya te obedece!</strong></p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="led" class="parte">
+<h2>Primer proyecto: encender un LED</h2>
+<h3>Necesitas</h3>
+<ul>
+<li>1 placa UNO y su cable USB</li>
+<li>1 protoboard</li>
+<li>1 LED del color que quieras</li>
+<li>1 resistencia de 220 Ω (rojo, rojo, negro, negro y una franja más)</li>
+<li>2 cables Dupont</li>
+</ul>
+<h3>Paso 1: armar el circuito</h3>
+<p><strong>Con el USB desconectado:</strong></p>
+<ol>
+<li>Pon el <strong>LED</strong> en la protoboard, con cada pata en una <strong>columna distinta</strong>.</li>
+<li>Conecta una pata de la <strong>resistencia</strong> en la misma columna que la <strong>pata larga (+)</strong> del LED. Pon la otra pata en una columna vacía.</li>
+<li>Con un cable, une esa última columna con el <strong>pin 3</strong> de la placa.</li>
+<li>Con otro cable, une la columna de la <strong>pata corta (−)</strong> del LED con un pin <strong>GND</strong> de la placa.</li>
+</ol>
+<figure><img src="img/circuito-led.png" alt="Circuito del LED" loading="lazy" onerror="this.parentNode.remove()"></figure>
+<p>La resistencia del dibujo puede tener franjas distintas a las de la tuya. Lo importante es que sea de 220 Ω.</p>
+<h3>Paso 2: el código</h3>
+<p>En Arduino IDE, ve a <strong>Archivo &gt; Nuevo Sketch</strong>. Borra lo que aparece y copia esto:</p>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Mi primer proyecto: un LED que parpadea</i>
+
+const int LED = 3;          <i>// El LED está en el pin 3</i>
+
+void setup() {
+  pinMode(LED, OUTPUT);     <i>// El pin 3 va a entregar electricidad</i>
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);  <i>// Encender</i>
+  delay(1000);              <i>// Esperar 1 segundo</i>
+  digitalWrite(LED, LOW);   <i>// Apagar</i>
+  delay(1000);              <i>// Esperar 1 segundo</i>
+}</code></pre></div>
+<h3>Paso 3: enviarlo a la placa</h3>
+<ol>
+<li>Presiona <strong>Verificar</strong> (✓) para buscar errores.</li>
+<li>Presiona <strong>Subir</strong> (→).</li>
+<li>Mira tu LED. ¡Debería parpadear!</li>
+</ol>
+<h3>¿Qué significa el código?</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>//</code></td>
+<td>Es una nota para personas. La placa la ignora</td>
+</tr>
+<tr>
+<td><code>setup()</code></td>
+<td>Se hace <strong>una sola vez</strong>, al comenzar</td>
+</tr>
+<tr>
+<td><code>loop()</code></td>
+<td>Se repite <strong>una y otra vez</strong></td>
+</tr>
+<tr>
+<td><code>HIGH</code> y <code>LOW</code></td>
+<td>Encendido y apagado</td>
+</tr>
+<tr>
+<td><code>delay(1000)</code></td>
+<td>Esperar 1000 milisegundos, que es 1 segundo</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>Termina una instrucción, como el punto en una frase</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las mayúsculas importan: <code>digitalWrite</code> no es lo mismo que <code>digitalwrite</code>.</p>
+<h3>Desafíos</h3>
+<ul>
+<li><strong>Fácil:</strong> haz que parpadee más rápido. <em>Pista: cambia los dos <code>1000</code>.</em></li>
+<li><strong>Medio:</strong> haz que dé tres destellos cortos y luego descanse 2 segundos.</li>
+<li><strong>Difícil:</strong> arma un semáforo. <em>Pista: usa los pines 3, 4 y 5, y una resistencia para cada LED.</em></li>
+</ul>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="luz" class="parte">
+<h2>Segundo proyecto: luz de noche</h2>
+<p>Cuando esté oscuro, el LED se encenderá solo.</p>
+<h3>Necesitas</h3>
+<ul>
+<li>El circuito del LED anterior, sin desarmar</li>
+<li>1 fotorresistencia, que siente la luz</li>
+<li>2 cables Dupont</li>
+</ul>
+<h3>Paso 1: agregar el sensor</h3>
+<p><strong>Con el USB desconectado:</strong></p>
+<ol>
+<li>Pon la <strong>fotorresistencia</strong> en la protoboard, con cada pata en una <strong>columna distinta</strong> que esté vacía. No tiene lado correcto.</li>
+<li>Con un cable, une una de esas columnas con el pin <strong>A0</strong>.</li>
+<li>Con otro cable, une la otra columna con un pin <strong>GND</strong>.</li>
+</ol>
+<figure><img src="img/luz-de-noche.png" alt="Circuito del LED con la fotorresistencia" loading="lazy" onerror="this.parentNode.remove()"></figure>
+
+<h3>Paso 2: el código</h3>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Luz de noche automática</i>
+
+const int LED = 3;
+const int SENSOR = A0;
+const int LIMITE = 500;           <i>// Puedes cambiar este número</i>
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(SENSOR, INPUT_PULLUP);  <i>// Usa una resistencia que está dentro de la placa</i>
+  Serial.begin(9600);             <i>// Permite enviar mensajes al computador</i>
+}
+
+void loop() {
+  int valor = analogRead(SENSOR); <i>// Leer el sensor</i>
+  Serial.println(valor);          <i>// Mostrar el número en el computador</i>
+
+  if (valor &gt; LIMITE) {           <i>// ¿Está oscuro?</i>
+    digitalWrite(LED, HIGH);      <i>// Sí: encender</i>
+  } else {
+    digitalWrite(LED, LOW);       <i>// No: apagar</i>
+  }
+
+  delay(200);
+}</code></pre></div>
+<h3>Paso 3: ajustar el límite</h3>
+<ol>
+<li>Sube el código.</li>
+<li>Abre <strong>Herramientas &gt; Monitor Serie</strong> y elige <strong>9600 baud</strong>.</li>
+<li>Anota el número con luz y el número con el sensor tapado. <strong>Más oscuridad da un número más grande.</strong></li>
+<li>Elige un número entre los dos y escríbelo en <code>LIMITE</code>, en lugar de <code>500</code>.</li>
+<li>Sube el código otra vez.</li>
+</ol>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="sensores" class="parte">
+<h2>Proyectos con sensores</h2>
+<p>Los sensores son los <strong>sentidos</strong> de la placa: le avisan qué pasa alrededor.</p>
+<p><strong>Antes de cada proyecto:</strong></p>
+<ul>
+<li>Deja armado el <strong>LED del primer proyecto</strong>, en el pin 3.</li>
+<li><strong>Desconecta el USB</strong> y quita el sensor anterior.</li>
+<li>Pon cada pata del sensor en una <strong>columna distinta</strong> y vacía.</li>
+<li>Lee las letras del sensor, porque el orden puede cambiar.</li>
+</ul>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="obstaculos" class="sensor">
+<h3>✋ Detector de obstáculos: una luz que descubre tu mano</h3>
+<p>Envía una luz invisible. Si rebota en algo cercano, avisa.</p>
+<figure><img src="img/obstaculos.png" alt="Circuito del detector de obstáculos" loading="lazy" onerror="this.parentNode.remove()"></figure>
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Placa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>5V</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>OUT</td>
+<td>Pin 2</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Una luz que descubre tu mano</i>
+
+const int LED = 3;
+const int SENSOR = 2;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(SENSOR, INPUT);
+}
+
+void loop() {
+  if (digitalRead(SENSOR) == LOW) {  <i>// LOW: hay algo cerca</i>
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+}</code></pre></div>
+<p class="prueba"><strong>Prueba:</strong> acerca la mano. Si no funciona, gira un poquito la perilla azul.</p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="sonido" class="sensor">
+<h3>👏 Sensor de sonido: enciende la luz con un aplauso</h3>
+<p>Tiene un micrófono que detecta ruidos fuertes.</p>
+<figure><img src="img/sonido.png" alt="Circuito del sensor de sonido" loading="lazy" onerror="this.parentNode.remove()"></figure>
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Placa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+</td>
+<td>5V</td>
+</tr>
+<tr>
+<td>G</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>DO</td>
+<td>Pin 2</td>
+</tr>
+<tr>
+<td>AO</td>
+<td>No se conecta</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Enciende la luz con un aplauso</i>
+
+const int LED = 3;
+const int SENSOR = 2;
+int silencio;                 <i>// Lo que marca el sensor sin ruido</i>
+bool encendido = false;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(SENSOR, INPUT);
+  delay(1000);                <i>// ¡Silencio por 1 segundo!</i>
+  silencio = digitalRead(SENSOR);
+}
+
+void loop() {
+  if (digitalRead(SENSOR) != silencio) {  <i>// Escuchó algo</i>
+    encendido = !encendido;               <i>// Cambia: encendido o apagado</i>
+    digitalWrite(LED, encendido);
+    delay(500);
+  }
+}</code></pre></div>
+<p class="prueba"><strong>Prueba:</strong> aplaude cerca. Si no responde, gira un poquito la perilla azul, presiona el botón rojo de la placa y quédate en silencio un segundo.</p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="agua" class="sensor">
+<h3>💧 Sensor de nivel de agua: detector de gotas</h3>
+<p>Sus líneas de metal sienten cuánta agua las toca.</p>
+<figure><img src="img/agua.png" alt="Circuito del sensor de nivel de agua" loading="lazy" onerror="this.parentNode.remove()"></figure>
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Placa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+</td>
+<td>Pin 7</td>
+</tr>
+<tr>
+<td>−</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>S</td>
+<td>A0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Detector de gotas</i>
+
+const int LED = 3;
+const int ENERGIA = 7;
+const int SENSOR = A0;
+const int LIMITE = 100;         <i>// Puedes cambiar este número</i>
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(ENERGIA, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(ENERGIA, HIGH);  <i>// Enciende el sensor</i>
+  delay(10);
+  int valor = analogRead(SENSOR);
+  digitalWrite(ENERGIA, LOW);   <i>// Lo apaga para que dure más</i>
+  Serial.println(valor);
+
+  if (valor &gt; LIMITE) {
+    digitalWrite(LED, HIGH);    <i>// Hay agua</i>
+  } else {
+    digitalWrite(LED, LOW);
+  }
+  delay(500);
+}</code></pre></div>
+<p class="prueba"><strong>Prueba:</strong> moja la punta de un dedo y toca <strong>solo las líneas</strong>. No viertas agua ni acerques un vaso. Seca el sensor al terminar.</p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="dht11" class="sensor">
+<h3>🌡️ DHT11: estación del clima</h3>
+<p>Mide la temperatura y la humedad del aire. No lo mojes.</p>
+<figure><img src="img/dht11.png" alt="Circuito del DHT11" loading="lazy" onerror="this.parentNode.remove()"></figure>
+
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Placa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+ o VCC</td>
+<td>5V</td>
+</tr>
+<tr>
+<td>− o GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>S, OUT o DATA</td>
+<td>Pin 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Primero, <strong>con un adulto</strong>, instala la biblioteca, que es código hecho por otras personas:</p>
+<ol>
+<li>Ve a <strong>Herramientas &gt; Administrar bibliotecas</strong>.</li>
+<li>Busca <strong>DHT sensor library</strong>, de Adafruit, y presiona <strong>Instalar</strong>.</li>
+<li>Si pregunta por otras bibliotecas, elige <strong>Instalar todo</strong>.</li>
+</ol>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Estación del clima</i>
+
+#include &lt;DHT.h&gt;
+
+const int SENSOR = 2;
+DHT dht(SENSOR, DHT11);
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);                <i>// Este sensor es lento</i>
+  Serial.print(&quot;Temperatura: &quot;);
+  Serial.println(dht.readTemperature());
+  Serial.print(&quot;Humedad: &quot;);
+  Serial.println(dht.readHumidity());
+}</code></pre></div>
+<p class="prueba"><strong>Prueba:</strong> abre el Monitor Serie en <strong>9600 baud</strong> y sopla suavemente cerca del sensor. ¿Qué número cambia? Si aparece <code>nan</code>, revisa los cables.</p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="lm35dz" class="sensor adulto">
+<h3>🔥 LM35DZ: termómetro, solo con un adulto</h3>
+<p><strong>Si lo conectas al revés, se calienta y puede quemarte.</strong></p>
+<figure><img src="img/lm35dz.png" alt="LM35DZ con la cara plana al frente" loading="lazy" onerror="this.parentNode.remove()"></figure>
+
+<p>Pon la cara plana hacia ti y las patas hacia abajo:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pata</th>
+<th>Placa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Izquierda</td>
+<td>5V</td>
+</tr>
+<tr>
+<td>Centro</td>
+<td>A0</td>
+</tr>
+<tr>
+<td>Derecha</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Un adulto revisa los cables antes de conectar el USB.</strong> Si algo se calienta, desconecten el USB y no lo toquen hasta que se enfríe.</p>
+<div class="codigo"><button type="button" class="copiar">Copiar código</button><pre tabindex="0"><code><i>// Termómetro</i>
+
+const int SENSOR = A0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int valor = analogRead(SENSOR);
+  float grados = valor * 500.0 / 1024;  <i>// Convierte el número a grados</i>
+  Serial.println(grados);
+  delay(1000);
+}</code></pre></div>
+<p class="prueba"><strong>Prueba:</strong> abre el Monitor Serie en <strong>9600 baud</strong> y compara el número con la temperatura del DHT11. ¿Se parecen?</p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+<section id="ayuda" class="parte">
+<h2>Si algo no funciona</h2>
+<p>A todas las personas que programan les fallan cosas. Revisen de a una:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La placa no enciende</td>
+<td>Prueba otra entrada USB. Revisa que el cable esté bien metido</td>
+</tr>
+<tr>
+<td>No aparece el puerto COM</td>
+<td>Mira el <a href="#puerto">paso 3 de la instalación</a></td>
+</tr>
+<tr>
+<td>Error al verificar</td>
+<td>Busca si falta un <code>;</code>, un paréntesis o una llave <code>}</code>. Revisa las mayúsculas</td>
+</tr>
+<tr>
+<td>Error al subir</td>
+<td>Revisa la placa y el puerto. Revisa que no haya nada en los pines 0 y 1</td>
+</tr>
+<tr>
+<td>El LED no enciende</td>
+<td>Desconecta el USB y da vuelta el LED. Revisa que cada pieza esté en la columna correcta</td>
+</tr>
+<tr>
+<td>El LED brilla muy poco</td>
+<td>Quizás la resistencia no es de 220 Ω</td>
+</tr>
+<tr>
+<td>La luz de noche no cambia</td>
+<td>Cambia el número de <code>LIMITE</code></td>
+</tr>
+<tr>
+<td>El Monitor Serie muestra símbolos raros</td>
+<td>Elige <strong>9600 baud</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El truco del pato:</strong> explícale tu circuito paso a paso a alguien o a un pato de goma. Muchas veces descubres el error mientras lo cuentas.</p>
+<p class="volver"><a href="#menu">↑ Volver al menú</a></p>
+</section>
+</main>
+<script>
+document.querySelectorAll('.copiar').forEach(function(b){
+  b.addEventListener('click',function(){
+    var code=b.nextElementSibling.textContent;
+    function fin(ok){
+      b.textContent=ok?'¡Copiado! Pégalo en Arduino IDE con Ctrl + V':'No se pudo copiar. Selecciona el código a mano';
+      b.classList.toggle('listo',ok);
+      setTimeout(function(){b.textContent='Copiar código';b.classList.remove('listo')},3000);
+    }
+    function viejo(){
+      var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      t.remove();b.focus();fin(ok);
+    }
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(code).then(function(){fin(true)},viejo)}else{viejo()}
+  });
+});
+</script>
+</body>
+</html>
